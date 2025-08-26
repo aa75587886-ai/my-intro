@@ -1,0 +1,103 @@
+/* style.css — 수정본 (핵심만 반영) */
+
+/* 1) 기본 설정 */
+:root {
+  --brand: #69708d;
+  --brand-2: #764ba2;
+  --heading: rgba(255, 166, 0, 0.945);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #778797;
+  color: #111;
+  font-family: 'Pretendard', system-ui, -apple-system, Segoe UI, Roboto, 'Noto Sans KR', Arial, sans-serif;
+  margin: 0;
+}
+
+/* 2) 히어로 섹션 */
+.hero-section {
+  background:
+    linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+    url("images/배경사진.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+/* ← 여기 ‘여분의 }’ 삭제!  */
+
+
+/* 3) 프로필 이미지 */
+.profile-img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border: 5px solid rgba(255,255,255,0.6);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+/* 5) 카드 + 호버 효과 */
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: none;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  height: 100%;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(112, 82, 82, 0.2);
+}
+
+/* 8) 섹션 제목 스타일 */
+h2 {
+  color: var(--heading);
+  font-weight: 700;
+  position: relative;
+  display: inline-block;
+}
+
+/* 9) 제목 아래 장식선 */
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 3px;
+  background: linear-gradient(90deg, #f76a0d, #764ba2);
+}
+
+/* 10) 버튼 커스텀 */
+.btn {
+  padding: 12px 30px;
+  font-size: 15px;
+  border-radius: 25px;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+.btn-info {
+  background-color: #583822;
+  border: none;
+  color: #fff;
+}
+.btn-info:hover { background-color: #664d3a; }
+
+/* 네비게이션 보조 */
+.navbar .nav-link { font-weight: 500; }
+
+/* 섹션 여백 보정 */
+section { scroll-margin-top: 80px; }
+
+/* ⬇️ 링크 클릭 보장 (겹침 방지) */
+.contact { position: relative; z-index: 10; }
+.hero-section::before { pointer-events: none; } /* 혹시 오버레이가 있다면 클릭 막지 않게 */
