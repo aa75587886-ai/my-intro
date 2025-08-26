@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MOOD LAB #001 — TAESUNG</title>
+
+  <!-- Bootstrap + 공용 스타일 (상대경로 주의) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+
+  <!-- Memberstack (연동 예정: YOUR_PUBLIC_KEY 교체) -->
+  <script src="https://api.memberstack.com/static/memberstack.js?custom"
+          data-memberstack-id="YOUR_PUBLIC_KEY"></script>
+
+  <style>
+    .album-body { padding: 48px 0; }
+    .pic-grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); }
+    .pic-grid img { width:100%; height:220px; object-fit:cover; border-radius:14px; box-shadow:0 6px 18px rgba(0,0,0,.08); }
+
+    /* 프리뷰(비회원)에서 이미지 잠금 효과 */
+    .locked-thumb { filter: blur(2px) brightness(.75); }
+    .lock-overlay {
+      position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+      background:rgba(0,0,0,.35); color:#fff; font-weight:700;
+    }
+    .thumb-wrap { position:relative; }
+
+    /* Memberstack 준비 전 깜빡임 방지 */
+    html:not(.ms-ready) [data-ms-membership],
+    html:not(.ms-ready) [data-ms-content] { display:none !important; }
+  </style>
+</head>
+<body class="bg-light">
+  <!-- Nav (상대경로 ../) -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="../index.html">TAESUNG</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link" href="../index.html#about">자기소개</a>
+          <a class="nav-link" href="../index.html#skills">하는일</a>
+          <a class="nav-link" href="../album.html">앨범</a>
+          <a class="nav-link" href="../login.html">로그인</a>
+          <a class="nav-link" href="../join.html">회원가입</a>
+          <a class="nav-link" href="../signup.html">멤버십 가입</a>
+          <a class="nav-link" href="../index.html#contact">문의하기</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero-wrap text-center">
+    <div class="container hero-content">
+      <h1 class="display-6 fw-bold mb-2">MOOD LAB #001</h1>
+      <p class="lead mb-0">브랜드 무드샷 · 멤버십 전용</p>
+    </div>
+  </header>
+
+  <!-- ✅ 유료 멤버 전용 컨텐츠 -->
+  <section class="album-body" data-ms-membership="paid">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="m-0">전체 이미지</h2>
+        <div class="d-flex gap-2">
+          <a id="btnMsSignupPaid" class="btn btn-info" href="../signup.html" data-ms-modal="signup">멤버십 관리</a>
+          <a id="btnMsLoginPaid"  class="btn btn-outline-secondary" href="../login.html" data-ms-modal="login">로그인</a>
+        </div>
+      </div>
+
+      <!-- 원본 이미지들 (샘플) -->
+      <div class="pic-grid">
+        <img src="../images/instagram.jpg"   alt="샘플 1" />
+        <img src="../images/naver_blog.jpg"  alt="샘플 2" />
+        <img src="../images/kkocinebam.png"  alt="샘플 3" />
+        <img src="../images/hwarang.png"     alt="샘플 4" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 🚪 비회원/미결제자 프리뷰 -->
+  <section class="album-body" data-ms-content="!paid">
+    <div class="container">
+      <h2 class="text-center mb-3">프리뷰</h2>
+      <p class="text-center text-muted mb-4">멤버십 가입 후 원본을 열람할 수 있습니다.</p>
+
+      <div class="pic-grid">
+        <div class="thumb-wrap">
+          <img class="locked-thumb" src="../images/instagram.jpg"  alt="프리뷰 1">
+          <div class="lock-overlay">멤버십 전용</div>
+        </div>
+        <div class="thumb-wrap">
+          <img class="locked-thumb" src="../images/naver_blog.jpg" alt="프리뷰 2">
+          <div class="lock-overlay">멤버십 전용</div>
+        </div>
+        <div class="thumb-wrap">
+          <img class="locked-thumb" src="../images/kkocinebam.png" alt="프리뷰 3">
+          <div class="lock-overlay">멤버십 전용</div>
+        </div>
+        <div class="thumb-wrap">
+          <img class="locked-thumb" src="../images/hwarang.png"    alt="프리뷰 4">
+          <div class="lock-overlay">멤버십 전용</div>
+        </div>
+      </div>
+
+      <div class="text-center mt-4">
+        <a id="btnMsSignup" class="btn btn-info btn-lg me-2" href="../signup.html" data-ms-modal="signup">멤버십 가입</a>
+        <a id="btnMsLogin"  class="btn btn-outline-secondary btn-lg" href="../login.html" data-ms-modal="login">로그인</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Memberstack 준비 표시 (없어도 보이도록 폴백) -->
+  <script>
+    if (window.MemberStack && window.MemberStack.onReady) {
+      window.MemberStack.onReady.then(function(){ document.documentElement.classList.add('ms-ready'); });
+    } else {
+      document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.add('ms-ready'));
+    }
+  </script>
+
+  <!-- Memberstack 미로드 시 폴백 + redirect 파라미터 부여 -->
+  <script>
+    (function wireMemberButtons(){
+      const ids = ['btnMsSignup','btnMsLogin','btnMsSignupPaid','btnMsLoginPaid'];
+
+      function goWithRedirect(href) {
+        try {
+          const url = new URL(href, location.origin);
+          // 로그인/가입 후 이 페이지로 복귀
+          url.searchParams.set('redirect', 'albums/001.html');
+          location.href = url.pathname + url.search + url.hash;
+        } catch {
+          location.href = href;
+        }
+      }
+
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', (e) => {
+          if (window.MemberStack) return; // 모달 사용(정상 로드 시)
+          e.preventDefault();
+          const kind = el.getAttribute('data-ms-modal'); // 'signup' | 'login'
+          const href = el.getAttribute('href') || (kind === 'signup' ? '../signup.html' : '../login.html');
+          goWithRedirect(href);
+        }, { passive: false });
+      });
+    })();
+  </script>
+
+  <!-- (선택) 연습모드: ?dev=paid | ?dev=preview 로 강제 보기 -->
+  <script>
+    (function devGate(){
+      const dev = new URLSearchParams(location.search).get('dev');
+      if (!dev) return;
+      document.documentElement.classList.add('ms-ready');
+      const paid = document.querySelector('[data-ms-membership]');
+      const prev = document.querySelector('[data-ms-content]');
+      if (dev === 'paid')   { paid && (paid.style.display='block'); prev && (prev.style.display='none'); }
+      if (dev === 'preview'){ paid && (paid.style.display='none');  prev && (prev.style.display='block'); }
+      // 상단 배너
+      const bar = document.createElement('div');
+      bar.style.cssText = 'position:fixed;inset:auto 0 0 0;background:#343a40;color:#fff;padding:8px 12px;text-align:center;z-index:9999';
+      bar.innerHTML = `연습모드: <strong>${dev}</strong> · <a href="001.html" style="color:#0dcaf0;text-decoration:none">끄기</a>`;
+      document.body.appendChild(bar);
+    })();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+(function(){
+  // ?redirect=... 값이 있으면 그쪽으로 복귀, 없으면 기본 album.html
+  const params = new URLSearchParams(location.search);
+  const back = params.get('redirect') || 'album.html';
+
+  // 페이지형 버튼들에 redirect 파라미터 부착
+  // (네가 쓰는 버튼 클래스/셀렉터에 맞춰 추가해도 OK)
+  document.querySelectorAll(
+    'a[href*="checkout"], a.btn-buy, a[data-ms-plan], a.ms-signup, a[href$="signup.html"]'
+  ).forEach(a=>{
+    try {
+      const url = new URL(a.getAttribute('href'), location.origin);
+      url.searchParams.set('redirect', back);
+      a.setAttribute('href', url.pathname + url.search + url.hash);
+    } catch { /* 상대경로만 있을 때도 안전 */ 
+      const href = a.getAttribute('href') || 'signup.html';
+      const sep  = href.includes('?') ? '&' : '?';
+      a.setAttribute('href', href + sep + 'redirect=' + encodeURIComponent(back));
+    }
+  });
+
+  // (선택) 안내 텍스트에 목적지 표시할 요소가 있으면 채워줌
+  const info = document.getElementById('redirectInfo');
+  if (info) info.textContent = back;
+})();
+</script>
+</body>
+</html>

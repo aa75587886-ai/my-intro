@@ -1,124 +1,158 @@
-/* style.css — 수정본 (핵심만 반영) */
+/* style.css — Lake Dawn 톤 통일 (컴팩트 최종본) */
 
-/* 1) 기본 설정 */
-:root {
-  --brand: #69708d;
-  --brand-2: #764ba2;
-  --heading: rgba(255, 166, 0, 0.945);
+/* 1) 팔레트 & 기본 */
+:root{
+  --brand:   #5f7c8a;     /* 버튼 기본 */
+  --brand-2: #506b78;     /* 버튼 호버 */
+  --accent:  #ffd089;     /* 포인트(버튼/밑줄) */
+  --heading: #f2b8a0;     /* 섹션 제목 */
+  --ink:     #23313a;     /* 본문 */
+  --surface: #f4f7f9;     /* 페이지 배경 */
+
+  --deep:  #0e1a22;       /* 푸터/딥톤 */
+  --card:  #12222b;
+  --line:  rgba(255,255,255,.06);
+
+  --nav:   rgba(12,22,25,.72); /* 유리 네비 배경 */
 }
 
 html { scroll-behavior: smooth; }
 
-body {
-  background-color: #778797;
-  color: #111;
+body{
+  background: var(--surface);
+  color: var(--ink);
   font-family: 'Pretendard', system-ui, -apple-system, Segoe UI, Roboto, 'Noto Sans KR', Arial, sans-serif;
   margin: 0;
 }
 
-/* 2) 히어로 섹션 */
-.hero-section {
-  background:
-    linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
-    url("images/배경사진.jpg") no-repeat center center fixed;
-  background-size: cover;
-  color: #fff;
+/* 2) 히어로 */
+.hero-wrap,
+.hero-section{
+  position: relative;
+  color:#e9eef2;
+  text-shadow: 0 1px 2px rgba(0,0,0,.4);
   min-height: 500px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  background:
+    linear-gradient(180deg, rgba(11,31,42,.58), rgba(11,31,42,.28)),
+    url("images/배경사진.jpg") center / cover no-repeat fixed;
 }
-/* ← 여기 ‘여분의 }’ 삭제!  */
-
+.hero-wrap .hero-content{ padding:96px 0 88px; }
 
 /* 3) 프로필 이미지 */
-.profile-img {
-  width: 180px;
-  height: 180px;
-  object-fit: cover;
-  border: 5px solid rgba(255,255,255,0.6);
-  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+.profile-img{
+  width:180px; height:180px; object-fit:cover; border-radius:50%;
+  border:5px solid rgba(255,255,255,.6);
+  box-shadow:0 6px 18px rgba(0,0,0,.15);
 }
 
-/* 5) 카드 + 호버 효과 */
-.card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  border: none;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-  height: 100%;
+/* 4) 카드 */
+.card{
+  transition: transform .3s ease, box-shadow .3s ease;
+  border:0; height:100%;
+  box-shadow:0 8px 24px rgba(6,12,14,.08);
+  border-radius:16px;
 }
-.card:hover {
+.card:hover{
   transform: translateY(-6px);
-  box-shadow: 0 12px 24px rgba(112, 82, 82, 0.2);
+  box-shadow:0 16px 32px rgba(6,12,14,.18);
 }
 
-/* 8) 섹션 제목 스타일 */
-h2 {
-  color: var(--heading);
-  font-weight: 700;
-  position: relative;
-  display: inline-block;
+/* 5) 섹션 제목 & 밑줄 */
+h2{
+  color:var(--heading);
+  font-weight:700;
+  position:relative; display:inline-block;
+}
+h2::after{
+  content:""; position:absolute; left:50%; transform:translateX(-50%);
+  bottom:-10px; width:110px; height:3px;
+  background: linear-gradient(90deg, var(--accent), var(--brand));
 }
 
-/* 9) 제목 아래 장식선 */
-h2::after {
-  content: '';
-  position: absolute;
-  bottom: -10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 110px;
-  height: 3px;
-  background: linear-gradient(90deg, #f76a0d, #764ba2);
+/* 6) 버튼 */
+.btn{
+  padding:12px 30px; font-size:15px; border-radius:25px;
+  text-decoration:none; transition: transform .25s ease, box-shadow .25s ease;
+}
+.btn:hover{ transform:scale(1.05); box-shadow:0 8px 20px rgba(0,0,0,.15); }
+.btn-info{ background:var(--accent); border:none; color:#1a1a1a; }
+.btn-info:hover{ background:#f2c673; }
+
+/* 7) 네비(유리 느낌) */
+.navbar .nav-link{ font-weight:500; }
+.navbar.bg-dark{
+  background:var(--nav)!important;
+  backdrop-filter: blur(6px);
 }
 
-/* 10) 버튼 커스텀 */
-.btn {
-  padding: 12px 30px;
-  font-size: 15px;
-  border-radius: 25px;
-  text-decoration: none;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-.btn:hover {
-  transform: scale(1.05);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-}
-.btn-info {
-  background-color: #583822;
-  border: none;
-  color: #fff;
-}
-.btn-info:hover { background-color: #664d3a; }
+/* 8) 섹션 여백 & 클릭 보장 */
+section{ scroll-margin-top:80px; }
+.contact{ position:relative; z-index:10; }
+.hero-section::before{ pointer-events:none; }
 
-/* 네비게이션 보조 */
-.navbar .nav-link { font-weight: 500; }
-
-/* 섹션 여백 보정 */
-section { scroll-margin-top: 80px; }
-
-/* ⬇️ 링크 클릭 보장 (겹침 방지) */
-.contact { position: relative; z-index: 10; }
-.hero-section::before { pointer-events: none; } /* 혹시 오버레이가 있다면 클릭 막지 않게 */
-
-/* === Reels 중앙 플레이 버튼 === */
-.reel { position: relative; }
-.reel video { display:block; width:100%; border-radius:16px; }
-
-.reel-btn {
+/* 9) Reels 중앙 플레이 버튼 */
+.reel{ position:relative; }
+.reel video{ display:block; width:100%; border-radius:16px; }
+.reel-btn{
   position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
   width:68px; height:68px; border-radius:50%; border:none;
   background: rgba(0,0,0,.55);
   display:flex; align-items:center; justify-content:center;
   cursor:pointer; transition:opacity .2s ease, transform .2s ease;
 }
-.reel-btn::before {
-  content:""; display:block;
-  border-style: solid;
-  border-width: 12px 0 12px 20px;          /* ▶ 아이콘 */
-  border-color: transparent transparent transparent #fff;
-  margin-left: 4px;
+.reel-btn::before{
+  content:""; display:block; border-style:solid;
+  border-width:12px 0 12px 20px;  /* ▶ */
+  border-color:transparent transparent transparent #fff;
+  margin-left:4px;
 }
-.reel-btn:hover { transform:translate(-50%,-50%) scale(1.04); }
-.reel-btn.hide { opacity:0; pointer-events:none; }
+.reel-btn:hover{ transform:translate(-50%,-50%) scale(1.04); }
+.reel-btn.hide{ opacity:0; pointer-events:none; }
+
+/* ===== Contact: 슈퍼 컴팩트 ===== */
+#contact.section{ padding:18px 0; }              /* 세로 여백 크게 축소 */
+#contact .container{ max-width:760px; }          /* 폭 축소 */
+#contact h2{ font-size:1rem; margin-bottom:10px; }/* 제목 작게 */
+#contact .row.g-4{ --bs-gutter-x:1rem; --bs-gutter-y:1rem; }
+
+#contact .card{ border-radius:12px; }
+#contact .card-body{ padding:12px; }             /* 카드 패딩 ↓ */
+
+#contact .form-label{ font-size:.8rem; margin-bottom:.25rem; }
+#contact .form-control{
+  padding:.35rem .5rem; font-size:.85rem; line-height:1.2; /* 인풋 높이 ↓ */
+}
+#contact textarea.form-control{
+  min-height:90px; max-height:120px;             /* 메시지 박스 절반 수준 */
+}
+
+.contact-left{
+  background:rgba(18,34,43,.72)!important;
+  border:1px solid var(--line)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.25);
+}
+.contact-left p{ font-size:.85rem; margin-bottom:.5rem; }
+.contact-left .social-ic{
+  width:20px; height:20px; border-radius:6px; display:block;
+}
+.contact-left .social-ic + .social-ic{ margin-left:8px; }
+
+#contact .btn{ padding:6px 12px; font-size:.85rem; border-radius:10px; }
+#contact .btn-info{ box-shadow:none; }
+
+/* 작은 화면 보정 */
+@media (max-width: 991.98px){
+  #contact .container{ max-width:100%; }
+}
+
+/* ===== Footer ===== */
+.site-footer{
+  background: var(--deep);
+  color: #e6eef3;
+  padding: 16px 0 18px;
+  border-top: 1px solid var(--line);
+}
+.site-footer .mini{ font-size: .85rem; }
+.site-footer a{ color:#dde7ed; text-decoration:none; }
+.site-footer a:hover{ color:#ffffff; text-decoration:underline; }

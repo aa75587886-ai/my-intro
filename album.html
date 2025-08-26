@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>멤버십 앨범 — TAESUNG</title>
+
+  <!-- Bootstrap + 공용 스타일 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Memberstack (연동 예정) -->
+  <script src="https://api.memberstack.com/static/memberstack.js?custom"
+          data-memberstack-id="YOUR_PUBLIC_KEY"></script>
+
+  <style>
+    .album-wrap { padding: 64px 0; }
+    .album-grid {
+      display: grid; gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    }
+    .album-card {
+      position: relative; overflow: hidden; border: 0;
+      border-radius: 16px; box-shadow: 0 6px 18px rgba(3,3,3,.08);
+      background: #fff; transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .album-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,.12); }
+    .album-thumb { width: 100%; height: 180px; object-fit: cover; display: block; }
+    .album-card .card-body { padding: 14px 16px; }
+    .album-title { font-weight: 700; }
+    .album-sub { font-size: 12px; color: #6c757d; }
+
+    .locked-thumb { filter: blur(2px) brightness(.75); }
+    .lock-overlay {
+      position: absolute; inset: 0; display: flex;
+      align-items: center; justify-content: center;
+      background: rgba(0,0,0,.35); color: #fff; font-weight: 700;
+      letter-spacing: .3px;
+    }
+    .lock-overlay .badge { background: rgba(255,255,255,.15); }
+
+    html:not(.ms-ready) [data-ms-membership],
+    html:not(.ms-ready) [data-ms-content] { display:none !important; }
+  </style>
+</head>
+<body>
+  <!-- Nav -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">TAESUNG</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link" href="index.html#about">자기소개</a>
+          <a class="nav-link" href="index.html#skills">하는일</a>
+          <a class="nav-link" href="index.html#reels">릴스</a>
+          <a class="nav-link" href="index.html#posts">블로그</a>
+          <a class="nav-link active" aria-current="page" href="album.html">앨범</a>
+          <a class="nav-link" href="login.html">로그인</a>
+          <a class="nav-link" href="join.html">회원가입</a>
+          <a class="nav-link" href="signup.html">멤버십 가입</a>
+          <a class="nav-link" href="index.html#contact">문의하기</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero-wrap text-center">
+    <div class="container hero-content">
+      <h1 class="display-6 fw-bold mb-2">멤버십 전용 앨범</h1>
+      <p class="lead mb-0">결제/로그인 후 전체 앨범을 볼 수 있어요.</p>
+    </div>
+  </header>
+
+  <!-- 앨범 콘텐츠 -->
+  <section class="album-wrap">
+    <div class="container">
+
+      <!-- ✅ 유료 멤버 전용 -->
+      <div data-ms-membership="paid">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="m-0">전체 앨범</h2>
+          <div class="d-flex gap-2">
+            <a id="btnMsSignupPaid"
+               class="btn btn-info"
+               href="signup.html"
+               data-ms-modal="signup">멤버십 가입</a>
+            <a id="btnMsLoginPaid"
+               class="btn btn-outline-secondary"
+               href="login.html"
+               data-ms-modal="login">로그인</a>
+          </div>
+        </div>
+        <div id="album-paid" class="album-grid"></div>
+      </div>
+
+      <!-- 🚪 비회원/미결제자 프리뷰 -->
+      <div data-ms-content="!paid" class="mt-4">
+        <h2 class="text-center mb-3">프리뷰</h2>
+        <p class="text-center text-muted mb-4">멤버십 가입 후 원본을 열람할 수 있습니다.</p>
+
+        <div class="album-grid" id="album-preview"></div>
+
+        <div class="text-center mt-4">
+          <a id="btnMsSignup"
+             class="btn btn-info btn-lg me-2"
+             href="signup.html"
+             data-ms-modal="signup">멤버십 가입</a>
+          <a id="btnMsLogin"
+             class="btn btn-outline-secondary btn-lg"
+             href="login.html"
+             data-ms-modal="login">로그인</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 앨범 데이터 & 렌더 (JS만!) -->
+  <script>
+    // Memberstack 준비 표시 (없어도 보이도록 폴백)
+    if (window.MemberStack && window.MemberStack.onReady) {
+      window.MemberStack.onReady.then(function(){ document.documentElement.classList.add('ms-ready'); });
+    } else {
+      document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.add('ms-ready'));
+    }
+
+    const albums = [
+      { href: "albums/001.html", title: "MOOD LAB #001", sub: "브랜드 무드샷",   thumb: "images/instagram.jpg" },
+      { href: "albums/002.html", title: "카드뉴스 샘플",  sub: "SNS 세트",       thumb: "images/naver_blog.jpg" },
+      { href: "albums/003.html", title: "썸네일 컬렉션",  sub: "유튜브용",       thumb: "images/kkocinebam.png" },
+      { href: "albums/004.html", title: "현장 스냅",      sub: "촬영 비하인드",   thumb: "images/hwarang.png" },
+    ];
+
+    // 유료 멤버용 그리드
+    const paidEl = document.getElementById('album-paid');
+    if (paidEl) {
+      paidEl.innerHTML = albums.map(a => `
+        <a class="text-decoration-none" href="${a.href}">
+          <div class="album-card">
+            <img class="album-thumb" src="${a.thumb}" alt="${a.title}">
+            <div class="card-body">
+              <div class="album-title">${a.title}</div>
+              <div class="album-sub">${a.sub ?? ""}</div>
+            </div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    // 프리뷰 그리드
+    const prevEl = document.getElementById('album-preview');
+    if (prevEl) {
+      prevEl.innerHTML = albums.map(a => `
+        <div class="album-card position-relative">
+          <img class="album-thumb locked-thumb" src="${a.thumb}" alt="${a.title}">
+          <div class="lock-overlay">
+            <div>
+              <div class="mb-2">${a.title}</div>
+              <span class="badge rounded-pill">멤버십 전용</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      // 프리뷰 클릭 → 가입 모달(또는 폴백)
+      prevEl.addEventListener('click', () => {
+        const btn = document.querySelector('#btnMsSignup');
+        if (btn) btn.click();
+      });
+    }
+  </script>
+
+  <!-- Memberstack 없을 때 폴백 + redirect 힌트 -->
+  <script>
+    (function wireMemberButtons(){
+      const ids = ['btnMsSignup','btnMsLogin','btnMsSignupPaid','btnMsLoginPaid'];
+
+      function goWithRedirect(href) {
+        try {
+          const url = new URL(href, location.origin);
+          url.searchParams.set('redirect', 'album.html');
+          location.href = url.pathname + url.search + url.hash;
+        } catch {
+          location.href = href;
+        }
+      }
+
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', (e) => {
+          // Memberstack이 로드되어 있으면 모달 사용(기본동작 유지)
+          if (window.MemberStack) return;
+
+          // 없으면 우리가 만든 페이지로 폴백 이동
+          e.preventDefault();
+          const kind = el.getAttribute('data-ms-modal'); // 'signup' | 'login'
+          const href = el.getAttribute('href') || (kind === 'signup' ? 'signup.html' : 'login.html');
+          goWithRedirect(href);
+        }, { passive: false });
+      });
+    })();
+  </script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

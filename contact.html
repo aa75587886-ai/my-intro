@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>문의하기 — TAESUNG</title>
+
+  <!-- Bootstrap + 공용 스타일 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+
+  <style>
+    /* 이 페이지 전용(작고 촘촘하게) */
+    #contact-page{ padding:28px 0 40px; }
+    #contact-page .container{ max-width:820px; }
+    #contact-page .card{ border-radius:14px; box-shadow:0 8px 24px rgba(0,0,0,.12); }
+    #contact-page .card-body{ padding:14px; }
+    #contact-page .form-label{ font-size:.85rem; margin-bottom:.25rem; }
+    #contact-page .form-control{ padding:.4rem .6rem; font-size:.9rem; }
+    #contact-page textarea.form-control{ min-height:90px; max-height:140px; }
+    #contact-page .btn{ padding:8px 14px; font-size:.9rem; border-radius:10px; }
+    #contact-page .social-ic{ width:20px; height:20px; border-radius:6px; object-fit:cover; }
+    #contact-page .mini{ font-size:.85rem; opacity:.9; }
+  </style>
+</head>
+<body class="bg-light">
+  <!-- Nav -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">TAESUNG</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link" href="index.html#about">자기소개</a>
+          <a class="nav-link" href="index.html#skills">하는일</a>
+          <a class="nav-link" href="index.html#reels">릴스</a>
+          <a class="nav-link" href="index.html#posts">블로그</a>
+          <a class="nav-link" href="album.html">앨범</a>
+          <a class="nav-link active" aria-current="page" href="contact.html">문의하기</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero (사이트 톤과 동일) -->
+  <header class="hero-wrap text-center">
+    <div class="container hero-content">
+      <h1 class="h3 fw-bold mb-1">문의하기</h1>
+      <p class="mini mb-0">프로젝트/협업 문의는 아래 양식 또는 이메일로 보내주세요.</p>
+    </div>
+  </header>
+
+  <!-- 본문 -->
+  <section id="contact-page">
+    <div class="container">
+      <div class="row g-3 align-items-stretch">
+        <!-- left -->
+        <div class="col-lg-5">
+          <div class="card h-100 text-white" style="background:rgba(18,34,43,.72); border:1px solid rgba(255,255,255,.06);">
+            <div class="card-body">
+              <h2 class="h6 text-white mb-2">연락처</h2>
+              <p class="mini mb-1">이메일: <a class="link-light" href="mailto:dt_0927@naver.com">dt_0927@naver.com</a></p>
+              <p class="mini mb-3">전화: 010-6646-7886</p>
+              <div class="d-flex align-items-center gap-2">
+                <a href="https://www.instagram.com/dt_0927" target="_blank" rel="noopener" class="d-inline-flex align-items-center gap-1 mini link-light text-decoration-none">
+                  <img src="images/instagram.jpg" alt="Instagram" class="social-ic"> 인스타그램
+                </a>
+                <span class="mini opacity-50">|</span>
+                <a href="https://blog.naver.com/dt_0927" target="_blank" rel="noopener" class="d-inline-flex align-items-center gap-1 mini link-light text-decoration-none">
+                  <img src="images/naver_blog.jpg" alt="Naver Blog" class="social-ic"> 블로그
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- right -->
+        <div class="col-lg-7">
+          <div class="card h-100">
+            <div class="card-body">
+              <form id="contact-form" class="text-start">
+                <div class="row g-2">
+                  <div class="col-md-6">
+                    <label class="form-label" for="c-name">이름</label>
+                    <input id="c-name" class="form-control" type="text" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="c-email">이메일</label>
+                    <input id="c-email" class="form-control" type="email" required>
+                  </div>
+                </div>
+                <div class="mt-2">
+                  <label class="form-label" for="c-subject">제목</label>
+                  <input id="c-subject" class="form-control" type="text" placeholder="프로젝트/협업 문의">
+                </div>
+                <div class="mt-2">
+                  <label class="form-label" for="c-body">내용</label>
+                  <textarea id="c-body" class="form-control" rows="4" placeholder="간단한 소개, 일정/예산, 참고 링크 등을 적어주세요."></textarea>
+                </div>
+                <div class="mt-3 d-grid d-md-flex justify-content-md-end">
+                  <button type="submit" class="btn btn-info">이메일로 보내기</button>
+                </div>
+                <div class="form-text mt-2 mini">* 버튼을 누르면 기본 메일앱이 열리고 내용이 자동으로 채워집니다.</div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div><!-- row -->
+    </div>
+  </section>
+
+  <script>
+    // mailto 빌더
+    (function(){
+      const form = document.getElementById('contact-form');
+      if (!form) return;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const to = 'dt_0927@naver.com';
+        const name = (document.getElementById('c-name').value || '').trim();
+        const from = (document.getElementById('c-email').value || '').trim();
+        const subject = (document.getElementById('c-subject').value || '문의 드립니다').trim();
+        const body = (document.getElementById('c-body').value || '').trim();
+        const lines = [
+          `이름: ${name}`,
+          `이메일: ${from}`,
+          '',
+          body
+        ];
+        const mailto = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\\n'))}`;
+        location.href = mailto;
+      });
+    })();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

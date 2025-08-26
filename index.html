@@ -9,17 +9,21 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
   <!-- 커스텀 -->
   <link rel="stylesheet" href="style.css" />
-  <!-- JS 연결 (반드시 존재해야 함: /my-intro/script.js 가 아닌 상대경로) -->
+  <!-- Memberstack (모달용: 필요시) -->
+  <script src="https://api.memberstack.com/static/memberstack.js?custom"
+          data-memberstack-id="YOUR_PUBLIC_KEY"></script>
+  <!-- JS -->
   <script src="script.js" defer></script>
 
   <style>
     :root { --overlay: rgba(0,0,0,.52); }
     .section { padding: 64px 0; }
-    /* 히어로: style.css의 .hero-wrap 배경을 사용 */
+    /* 히어로는 style.css의 .hero-wrap 배경 사용 */
     .hero-wrap { color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.4); }
     .hero-content { padding:96px 0 88px; }
     .profile-img { width:160px; height:160px; object-fit:cover; border-radius:50%; border:4px solid rgba(255,255,255,.25); }
-    /* Reels/Posts 기본 레이아웃(백업용) */
+
+    /* 백업 레이아웃(실제 스타일은 style.css) */
     .reel-grid{ display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); }
     .reel-grid video{ width:100%; height:auto; border-radius:16px; outline:none; background:#111; }
     .cards{ display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); }
@@ -27,8 +31,6 @@
     .post-card img{ width:100%; height:180px; object-fit:cover; }
     .post-card .card-body{ background:#ffffff; }
     .post-link{ text-decoration:none; color:inherit; }
-    .contact-list{ list-style:none; padding-left:0; line-height:1.9; }
-    .social-links img{ height:40px; }
   </style>
 </head>
 
@@ -40,19 +42,28 @@
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
+
       <div class="collapse navbar-collapse" id="navMenu">
         <div class="navbar-nav ms-auto">
           <a class="nav-link" href="#about">자기소개</a>
           <a class="nav-link" href="#skills">하는일</a>
           <a class="nav-link" href="#reels">릴스</a>
           <a class="nav-link" href="#posts">블로그</a>
-          <a class="nav-link" href="#contact">문의하기</a>
+          <a class="nav-link" href="album.html">앨범</a>
+          <a class="nav-link" href="contact.html">문의하기</a>
+        </div>
+
+        <!-- 우측: 로그인/회원가입/멤버십 -->
+        <div class="d-flex ms-lg-3 gap-2 my-2 my-lg-0">
+          <a href="login.html"  class="btn btn-sm btn-outline-light">로그인</a>
+          <a href="join.html"   class="btn btn-sm btn-warning">회원가입</a>
+          <a href="signup.html" class="btn btn-sm btn-info">멤버십 가입</a>
         </div>
       </div>
     </div>
   </nav>
 
-  <!-- Hero (배경은 style.css의 .hero-wrap에서 images/배경사진.jpg 사용) -->
+  <!-- Hero -->
   <header class="hero-wrap text-center">
     <div class="container hero-content">
       <img src="images/profile.jpg" alt="프로필 사진" class="profile-img mb-4" />
@@ -115,13 +126,46 @@
   <!-- Posts (JS가 채움) -->
   <section id="posts" class="section" data-render="js"></section>
 
-  <!-- Contact (JS가 채움) -->
-  <section id="contact" class="section bg-dark text-white" data-render="js"></section>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row gy-2 align-items-center small">
+        <div class="col-md">
+          <span class="opacity-75">© 2025 TAESUNG • MOOD LAB</span>
+          <span class="d-none d-md-inline mx-2">|</span>
+          <span class="opacity-75">Based in Daejeon · Cheonan, KR</span>
+        </div>
+        <div class="col-md-auto">
+          <a href="contact.html" class="link-light me-3">문의하기</a>
+          <a href="album.html" class="link-light me-3">앨범</a>
+          <a href="https://www.instagram.com/dt_0927" target="_blank" rel="noopener" class="link-light me-3">Instagram</a>
+          <a href="https://blog.naver.com/dt_0927" target="_blank" rel="noopener" class="link-light">Blog</a>
+        </div>
+      </div>
+      <div class="mini opacity-50 mt-1">
+        Handcrafted by TAESUNG · Built with Bootstrap · Hosted on GitHub Pages
+      </div>
+    </div>
+  </footer>
 
-  <!-- JS: Bootstrap -->
+  <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-  <!-- JS 미사용 환경 안내(선택) -->
+  <!-- (선택) Memberstack 모달 폴백: 데이터 속성 쓸 때만 필요 -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!window.MemberStack) {
+        document.querySelectorAll('[data-ms-modal]').forEach(el => {
+          el.addEventListener('click', (e) => {
+            e.preventDefault();
+            const kind = el.getAttribute('data-ms-modal'); // 'login' | 'signup'
+            location.href = kind === 'login' ? 'signup.html#login' : 'signup.html#signup';
+          });
+        });
+      }
+    });
+  </script>
+
   <noscript>
     <div class="text-center p-3 bg-warning">이 사이트는 JavaScript가 필요합니다. 브라우저에서 JavaScript를 켜주세요.</div>
   </noscript>

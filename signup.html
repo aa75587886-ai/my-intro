@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>멤버십 가입 — TAESUNG</title>
+
+  <!-- Bootstrap + 공용 스타일 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+
+  <!-- Memberstack (멤버십) — 실제 Public Key로 교체 -->
+  <script src="https://api.memberstack.com/static/memberstack.js?custom"
+          data-memberstack-id="YOUR_PUBLIC_KEY"></script>
+
+  <style>
+    .pricing { padding: 64px 0; }
+    .price-grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
+    .price-card { border:0; border-radius:16px; box-shadow:0 6px 18px rgba(3,3,3,.08); overflow:hidden; background:#fff; }
+    .price-card .card-header { background:#111; color:#fff; }
+    .price-badge { font-weight:700; font-size:2rem; }
+    .feature li { margin:.4rem 0; }
+    .btn-cta { padding:12px 18px; border-radius:9999px; }
+    .faq h5 { margin-top:1.25rem; }
+    /* FOUC 방지: 멤버스택 준비 전엔 안 보이는 깜빡임 최소화 */
+    html:not(.ms-ready) [data-ms-only] { visibility: hidden; }
+  </style>
+</head>
+<body>
+  <!-- Nav -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">TAESUNG</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link" href="index.html#about">자기소개</a>
+          <a class="nav-link" href="index.html#skills">하는일</a>
+          <a class="nav-link" href="album.html">앨범</a>
+          <a class="nav-link active" aria-current="page" href="signup.html">멤버십 가입</a>
+          <a class="nav-link" href="index.html#contact">문의하기</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero-wrap text-center">
+    <div class="container hero-content">
+      <h1 class="display-6 fw-bold mb-2">멤버십 가입</h1>
+      <p class="lead mb-0">가입하면 멤버 전용 앨범을 바로 볼 수 있어요.</p>
+    </div>
+  </header>
+
+  <!-- 가격/플랜 -->
+  <section class="pricing">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="badge text-bg-dark rounded-pill px-3 py-2">멤버 전용 혜택</span>
+        <div class="text-muted mt-2">원본 앨범 열람 · 추가 템플릿 · 비하인드 자료</div>
+      </div>
+
+      <div class="price-grid">
+        <!-- 프리뷰(무료) -->
+        <div class="card price-card">
+          <div class="card-header text-center py-3">
+            <div class="h5 mb-0">프리뷰</div>
+          </div>
+          <div class="card-body">
+            <div class="text-center mb-3">
+              <div class="price-badge">₩0</div>
+              <div class="text-muted">항상 무료</div>
+            </div>
+            <ul class="feature list-unstyled small">
+              <li>프리뷰 썸네일 열람</li>
+              <li>소식/업데이트 확인</li>
+            </ul>
+            <div class="d-grid mt-3">
+              <a href="album.html" class="btn btn-outline-secondary btn-cta">프리뷰 보러가기</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 유료(멤버) -->
+        <div class="card price-card border-2 border-warning">
+          <div class="card-header text-center py-3">
+            <div class="h5 mb-0">멤버</div>
+          </div>
+          <div class="card-body">
+            <div class="text-center mb-3">
+              <div class="price-badge">₩월/연 요금</div>
+              <div class="text-muted">결제 주기는 결제창에서 선택</div>
+            </div>
+            <ul class="feature list-unstyled small">
+              <li>멤버십 전용 앨범 전체 열람</li>
+              <li>원본 이미지/자료(제공 시)</li>
+              <li>업데이트 우선 제공</li>
+            </ul>
+            <div class="d-grid gap-2 mt-3">
+              <!-- plan ID 지정: 실제 플랜 ID로 교체 (예: paid) -->
+              <a data-ms-modal="signup" data-ms-plan="paid"
+                 href="#"
+                 class="btn btn-info btn-cta">멤버로 가입하기</a>
+              <a data-ms-modal="login"
+                 href="#login"
+                 class="btn btn-outline-dark btn-cta">이미 회원이에요 (로그인)</a>
+            </div>
+            <p class="small text-muted mt-2 mb-0">결제/탈퇴는 언제든 관리 페이지에서 변경 가능합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ (간단) -->
+  <section class="faq pb-5">
+    <div class="container" style="max-width:860px">
+      <h3 class="mb-3">자주 묻는 질문</h3>
+      <h5>결제 후 어디서 보나요?</h5>
+      <p class="text-muted">로그인 상태에서 <a href="album.html">앨범 페이지</a>로 이동하면 전체 컨텐츠가 열립니다.</p>
+
+      <h5 id="login">로그인은 어떻게 하나요?</h5>
+      <p class="text-muted">상단 네비의 ‘로그인’ 또는 이 페이지의 버튼을 눌러 로그인하세요.</p>
+
+      <h5>환불/해지는 어떻게 해요?</h5>
+      <p class="text-muted">멤버스택 결제 포털에서 직접 해지/변경할 수 있어요. (서비스 설정 후 안내 문구 업데이트)</p>
+    </div>
+  </section>
+
+  <!-- 모달 자동 오픈: #login / #signup / ?open=login|signup -->
+  <script>
+    (function () {
+      // 멤버스택 준비 표시(깜빡임 최소화)
+      function markReady(){ document.documentElement.classList.add('ms-ready'); }
+      if (window.MemberStack && window.MemberStack.onReady) {
+        window.MemberStack.onReady.then(markReady);
+      } else {
+        document.addEventListener('DOMContentLoaded', markReady);
+      }
+
+      function tryOpen(kind) {
+        const sel = kind === 'login' ? '[data-ms-modal="login"]' : '[data-ms-modal="signup"]';
+        const btn = document.querySelector(sel);
+        if (btn) btn.click();
+      }
+
+      const hash = location.hash.replace('#','');
+      const openParam = new URLSearchParams(location.search).get('open');
+
+      // #login / #signup 또는 ?open=login|signup 인식
+      if (hash === 'login' || openParam === 'login') {
+        setTimeout(() => tryOpen('login'), 200);
+      } else if (hash === 'signup' || openParam === 'signup') {
+        setTimeout(() => tryOpen('signup'), 200);
+      }
+    })();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

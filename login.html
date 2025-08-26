@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>로그인 — TAESUNG</title>
+
+  <!-- Bootstrap + 공용 스타일 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+
+  <!-- Memberstack (나중에 YOUR_PUBLIC_KEY 실제 키로 교체) -->
+  <script src="https://api.memberstack.com/static/memberstack.js?custom"
+          data-memberstack-id="YOUR_PUBLIC_KEY"></script>
+
+  <style>
+    .login-wrap { padding: 64px 0; }
+    .card-slim { max-width: 520px; margin: 0 auto; border:0; border-radius:16px; box-shadow:0 6px 18px rgba(3,3,3,.08); }
+    .form-text a { text-decoration: none; }
+  </style>
+</head>
+<body class="bg-light">
+  <!-- Nav -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">TAESUNG</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link" href="index.html#about">자기소개</a>
+          <a class="nav-link" href="index.html#skills">하는일</a>
+          <a class="nav-link" href="album.html">앨범</a>
+          <a class="nav-link active" aria-current="page" href="login.html">로그인</a>
+          <!-- ⬇️ 회원가입 링크 join.html 로 교체 -->
+          <a class="nav-link" href="join.html">회원가입</a>
+          <!-- (선택) 멤버십 가입 별도 안내가 필요하면 추가 -->
+          <!-- <a class="nav-link" href="signup.html">멤버십 가입</a> -->
+          <a class="nav-link" href="index.html#contact">문의하기</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero-wrap text-center">
+    <div class="container hero-content">
+      <h1 class="display-6 fw-bold mb-2">로그인</h1>
+      <p class="lead mb-0">아이디와 비밀번호를 입력해주세요.</p>
+    </div>
+  </header>
+
+  <!-- 로그인 폼 -->
+  <section class="login-wrap">
+    <div class="container">
+      <div class="card card-slim">
+        <div class="card-body p-4 p-md-5">
+          <form id="login-form" novalidate>
+            <div class="mb-3">
+              <label for="login-id" class="form-label">아이디(이메일)</label>
+              <input type="email" class="form-control" id="login-id" placeholder="you@example.com" autocomplete="username" required>
+            </div>
+            <div class="mb-2">
+              <label for="login-pw" class="form-label">비밀번호</label>
+              <input type="password" class="form-control" id="login-pw" placeholder="••••••••" autocomplete="current-password" required>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="remember">
+                <label class="form-check-label" for="remember">로그인 상태 유지</label>
+              </div>
+              <div class="form-text">
+                <a href="signup.html#login">비밀번호를 잊으셨나요?</a>
+              </div>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-dark btn-lg">로그인</button>
+              <!-- ⬇️ 회원가입 하러가기 링크 join.html 로 교체 -->
+              <a href="join.html" class="btn btn-outline-secondary">회원가입 하러가기</a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- 숨김: 멤버스택 모달 트리거(연결 시 사용) -->
+      <button type="button" id="open-ms-login" data-ms-modal="login" class="d-none"></button>
+    </div>
+  </section>
+
+  <script>
+    // 프런트 동작: 제출 시 Memberstack이 있으면 로그인 모달 오픈, 없으면 안내 후 멤버십 페이지로 폴백
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-id').value.trim();
+      const pw    = document.getElementById('login-pw').value.trim();
+
+      if (!email || !pw) {
+        alert('아이디와 비밀번호를 입력해주세요.');
+        return;
+      }
+
+      if (window.MemberStack) {
+        document.getElementById('open-ms-login').click();
+      } else {
+        alert('로그인 서비스 연동 전입니다.\n가입/로그인은 멤버십 페이지에서 진행해주세요.');
+        location.href = 'signup.html#login';
+      }
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

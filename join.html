@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>회원가입 — TAESUNG</title>
+
+  <!-- Bootstrap + 공용 스타일 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+
+  <!-- (선택) Memberstack 키는 나중에 실제 값으로 교체 가능 -->
+  <script src="https://api.memberstack.com/static/memberstack.js?custom"
+          data-memberstack-id="YOUR_PUBLIC_KEY"></script>
+
+  <!-- 다음 우편번호 API (주소 검색 버튼용, 선택) -->
+  <script src="//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+
+  <style>
+    .signup-wrap { padding: 64px 0; }
+    .card-slim { max-width: 760px; margin: 0 auto; border:0; border-radius:16px; box-shadow:0 6px 18px rgba(3,3,3,.08); }
+    .form-hint { font-size:.875rem; color:#6c757d; }
+    .id-check-msg.ok { color:#198754; }     /* green */
+    .id-check-msg.bad { color:#dc3545; }    /* red */
+  </style>
+</head>
+<body class="bg-light">
+  <!-- Nav -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">TAESUNG</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link" href="index.html#about">자기소개</a>
+          <a class="nav-link" href="index.html#skills">하는일</a>
+          <a class="nav-link" href="album.html">앨범</a>
+          <a class="nav-link" href="login.html">로그인</a>
+          <a class="nav-link active" aria-current="page" href="join.html">회원가입</a>
+          <a class="nav-link" href="signup.html">멤버십 가입</a>
+          <a class="nav-link" href="index.html#contact">문의하기</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero-wrap text-center">
+    <div class="container hero-content">
+      <h1 class="display-6 fw-bold mb-2">회원가입</h1>
+      <p class="lead mb-0">정보를 입력하고 약관에 동의해주세요.</p>
+    </div>
+  </header>
+
+  <!-- 회원가입 폼 -->
+  <section class="signup-wrap">
+    <div class="container">
+      <div class="card card-slim">
+        <div class="card-body p-4 p-md-5">
+          <form id="join-form" novalidate>
+            <div class="row g-3">
+              <!-- 이름/닉네임 -->
+              <div class="col-md-6">
+                <label for="name" class="form-label">이름/닉네임</label>
+                <input type="text" class="form-control" id="name" placeholder="홍길동" required>
+                <div class="invalid-feedback">이름(닉네임)을 입력해주세요.</div>
+              </div>
+
+              <!-- 이메일 -->
+              <div class="col-md-6">
+                <label for="email" class="form-label">이메일</label>
+                <input type="email" class="form-control" id="email" placeholder="you@example.com" autocomplete="email" required>
+                <div class="invalid-feedback">유효한 이메일을 입력해주세요.</div>
+              </div>
+
+              <!-- 아이디 + 중복확인 -->
+              <div class="col-md-8">
+                <label for="username" class="form-label">아이디</label>
+                <input type="text" class="form-control" id="username" placeholder="영문소문자/숫자/._- (4~20자)"
+                       pattern="^[a-z0-9][a-z0-9._-]{3,19}$" autocomplete="username" required>
+                <div class="form-hint">예: mood_lab, taesung.27 (처음은 영문/숫자, 길이 4~20)</div>
+                <div class="invalid-feedback">형식을 확인해주세요. (영문소문자/숫자/._- 가능, 4~20자)</div>
+                <div id="idCheckMsg" class="id-check-msg mt-1"></div>
+              </div>
+              <div class="col-md-4 d-grid align-items-end">
+                <button type="button" id="btn-id-check" class="btn btn-outline-secondary mt-4 mt-md-0">아이디 중복확인</button>
+              </div>
+
+              <!-- 비밀번호 -->
+              <div class="col-md-6">
+                <label for="pw" class="form-label">비밀번호 (8자 이상)</label>
+                <input type="password" class="form-control" id="pw" placeholder="••••••••"
+                       autocomplete="new-password" minlength="8" required>
+                <div class="invalid-feedback">비밀번호는 8자 이상이어야 합니다.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="pw2" class="form-label">비밀번호 확인</label>
+                <input type="password" class="form-control" id="pw2" placeholder="••••••••"
+                       autocomplete="new-password" required>
+                <div class="invalid-feedback">비밀번호가 일치하지 않습니다.</div>
+              </div>
+
+              <!-- 주소 -->
+              <div class="col-md-4">
+                <label for="postcode" class="form-label">우편번호</label>
+                <div class="input-group">
+                  <input type="text" class="form-control" id="postcode" placeholder="우편번호" readonly>
+                  <button type="button" class="btn btn-outline-dark" id="btn-postcode">주소 검색</button>
+                </div>
+              </div>
+              <div class="col-md-8">
+                <label for="addr1" class="form-label">기본주소</label>
+                <input type="text" class="form-control" id="addr1" placeholder="도로명 주소" readonly>
+              </div>
+              <div class="col-12">
+                <label for="addr2" class="form-label">상세주소</label>
+                <input type="text" class="form-control" id="addr2" placeholder="건물/층/호수 등">
+              </div>
+            </div>
+
+            <!-- 약관/개인정보 동의 -->
+            <div class="mt-4">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="agreeTos" required>
+                <label class="form-check-label" for="agreeTos">
+                  <a href="#" data-bs-toggle="modal" data-bs-target="#tosModal">이용약관</a>에 동의합니다.
+                </label>
+                <div class="invalid-feedback">이용약관에 동의해야 가입할 수 있습니다.</div>
+              </div>
+              <div class="form-check mt-2">
+                <input class="form-check-input" type="checkbox" id="agreePrivacy" required>
+                <label class="form-check-label" for="agreePrivacy">
+                  <a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">개인정보처리방침</a>에 동의합니다.
+                </label>
+                <div class="invalid-feedback">개인정보처리방침에 동의해야 가입할 수 있습니다.</div>
+              </div>
+            </div>
+
+            <!-- 제출 -->
+            <div class="d-grid gap-2 mt-4">
+              <button type="submit" id="btn-submit" class="btn btn-info btn-lg" disabled>가입하기</button>
+              <a href="login.html" class="btn btn-outline-secondary">이미 계정이 있어요 (로그인)</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 이용약관 모달 -->
+  <div class="modal fade" id="tosModal" tabindex="-1" aria-labelledby="tosTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 id="tosTitle" class="modal-title">이용약관</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="닫기"></button>
+        </div>
+        <div class="modal-body">
+          <p>본 약관은 TAESUNG 서비스 이용과 관련하여 회원과 서비스 제공자 간의 권리, 의무 및 책임사항을 규정합니다.</p>
+          <h6 class="mt-3">제1조(목적)</h6>
+          <p>이 약관은 서비스 이용조건 및 절차, 기타 필요한 사항을 규정함을 목적으로 합니다.</p>
+          <h6 class="mt-3">제2조(정의)</h6>
+          <p>용어의 정의는 다음과 같습니다: ‘회원’은 약관에 동의하고 가입한 자, ‘콘텐츠’는 서비스에서 제공하는 자료를 말합니다.</p>
+          <h6 class="mt-3">제3조(약관의 게시와 개정)</h6>
+          <p>약관은 서비스 화면에 게시하며 관계 법령을 위배하지 않는 범위에서 개정될 수 있습니다.</p>
+          <h6 class="mt-3">제4조(회원의 의무)</h6>
+          <p>회원은 타인의 권리를 침해하지 않으며, 허위 정보를 제공하지 않습니다.</p>
+          <h6 class="mt-3">제5조(서비스의 제공)</h6>
+          <p>서비스는 운영상, 기술상의 필요에 따라 변경 또는 중지될 수 있습니다.</p>
+          <p class="text-muted mt-3">※ 실제 운영 정책에 맞춰 내용은 자유롭게 수정하세요.</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-dark" data-bs-dismiss="modal">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 개인정보처리방침 모달 -->
+  <div class="modal fade" id="privacyModal" tabindex="-1" aria-labelledby="privacyTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 id="privacyTitle" class="modal-title">개인정보처리방침</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="닫기"></button>
+        </div>
+        <div class="modal-body">
+          <p>TAESUNG은 개인정보 보호법 등 관련 법령을 준수하며, 다음과 같은 목적 범위 내에서 개인정보를 처리합니다.</p>
+          <h6 class="mt-3">수집 항목</h6>
+          <p>이메일, 이름(닉네임), 비밀번호(암호화 저장), 주소 등 가입·서비스 제공에 필요한 정보</p>
+          <h6 class="mt-3">수집·이용 목적</h6>
+          <p>회원 식별, 서비스 제공, 고객 응대, 고지 사항 전달 등</p>
+          <h6 class="mt-3">보유·이용 기간</h6>
+          <p>회원 탈퇴 시까지 또는 관계 법령에 따른 기간</p>
+          <h6 class="mt-3">제3자 제공·처리 위탁</h6>
+          <p>법령에 근거하거나 회원 동의 시에만 제공·위탁합니다.</p>
+          <p class="text-muted mt-3">※ 실제 운영에 맞춰 항목/기간/위탁처 등을 구체화하세요.</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-dark" data-bs-dismiss="modal">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 로직 -->
+  <script>
+    // 중복확인 상태
+    let idCheckedOk = false;
+
+    const form = document.getElementById('join-form');
+    const username = document.getElementById('username');
+    const idMsg = document.getElementById('idCheckMsg');
+    const btnIdCheck = document.getElementById('btn-id-check');
+    const btnSubmit = document.getElementById('btn-submit');
+    const pw = document.getElementById('pw');
+    const pw2 = document.getElementById('pw2');
+    const agreeTos = document.getElementById('agreeTos');
+    const agreePrivacy = document.getElementById('agreePrivacy');
+
+    // 아이디 변경 시 중복확인 리셋
+    username.addEventListener('input', () => {
+      idCheckedOk = false;
+      idMsg.textContent = '아이디 중복확인이 필요합니다.';
+      idMsg.className = 'id-check-msg bad';
+      updateSubmitState();
+    });
+
+    // 아이디 중복확인 (모의: 금지 리스트 + 간단 패턴 체크)
+    btnIdCheck.addEventListener('click', async () => {
+      const val = username.value.trim();
+      const re = /^[a-z0-9][a-z0-9._-]{3,19}$/;
+      if (!re.test(val)) {
+        idMsg.textContent = '형식을 먼저 맞춰주세요. (영문소문자/숫자/._- 가능, 4~20자)';
+        idMsg.className = 'id-check-msg bad';
+        idCheckedOk = false;
+        updateSubmitState();
+        return;
+      }
+
+      idMsg.textContent = '확인 중...';
+      idMsg.className = 'id-check-msg';
+
+      // 실제 환경에선 서버/API로 확인하세요.
+      await new Promise(r => setTimeout(r, 500));
+      const reserved = ['admin','root','test','member','taesung','user','guest'];
+      const taken = reserved.includes(val);
+      if (taken) {
+        idMsg.textContent = '이미 사용 중인 아이디입니다.';
+        idMsg.className = 'id-check-msg bad';
+        idCheckedOk = false;
+      } else {
+        idMsg.textContent = '사용 가능한 아이디입니다.';
+        idMsg.className = 'id-check-msg ok';
+        idCheckedOk = true;
+      }
+      updateSubmitState();
+    });
+
+    // 비번 확인 즉시 검증
+    function passwordsMatch() {
+      return pw2.value && pw.value && pw2.value === pw.value;
+    }
+    pw.addEventListener('input', updateSubmitState);
+    pw2.addEventListener('input', updateSubmitState);
+    agreeTos.addEventListener('change', updateSubmitState);
+    agreePrivacy.addEventListener('change', updateSubmitState);
+
+    function updateSubmitState() {
+      // 폼 기본 유효성 (required + pattern + minlength 등)
+      const baseValid = form.checkValidity();
+      const passOk = passwordsMatch();
+      const allOk = baseValid && passOk && idCheckedOk && agreeTos.checked && agreePrivacy.checked;
+      btnSubmit.disabled = !allOk;
+
+      // 비번 불일치 UI
+      if (pw2.value && pw.value && !passOk) {
+        pw2.classList.add('is-invalid');
+      } else {
+        pw2.classList.remove('is-invalid');
+      }
+    }
+
+    // 폼 제출
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // 부트스트랩 검증 표시
+      form.classList.add('was-validated');
+
+      if (btnSubmit.disabled) {
+        // 어떤 조건이 막는지 간단 안내
+        if (!idCheckedOk) alert('아이디 중복확인을 완료해주세요.');
+        if (!agreeTos.checked || !agreePrivacy.checked) alert('약관 및 개인정보 처리방침에 동의해야 가입할 수 있습니다.');
+        return;
+      }
+
+      // 실제 가입 연동 (예: Memberstack / 백엔드 API)
+      if (window.MemberStack) {
+        // 여기에 Memberstack API 연동하거나, 모달로 위임 가능
+        // document.querySelector('#open-ms-signup').click();
+      }
+
+      alert('회원가입이 완료되었습니다! 이제 로그인하세요.');
+      location.href = 'login.html';
+    });
+
+    // 주소 검색
+    document.getElementById('btn-postcode').addEventListener('click', () => {
+      new daum.Postcode({
+        oncomplete: function(data) {
+          document.getElementById('postcode').value = data.zonecode;
+          document.getElementById('addr1').value = data.roadAddress || data.jibunAddress || '';
+          document.getElementById('addr2').focus();
+        }
+      }).open();
+    });
+
+    // 초기 메시지
+    idMsg.textContent = '아이디 중복확인이 필요합니다.';
+    idMsg.className = 'id-check-msg bad';
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
