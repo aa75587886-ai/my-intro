@@ -101,3 +101,24 @@ section { scroll-margin-top: 80px; }
 /* ⬇️ 링크 클릭 보장 (겹침 방지) */
 .contact { position: relative; z-index: 10; }
 .hero-section::before { pointer-events: none; } /* 혹시 오버레이가 있다면 클릭 막지 않게 */
+
+/* === Reels 중앙 플레이 버튼 === */
+.reel { position: relative; }
+.reel video { display:block; width:100%; border-radius:16px; }
+
+.reel-btn {
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:68px; height:68px; border-radius:50%; border:none;
+  background: rgba(0,0,0,.55);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; transition:opacity .2s ease, transform .2s ease;
+}
+.reel-btn::before {
+  content:""; display:block;
+  border-style: solid;
+  border-width: 12px 0 12px 20px;          /* ▶ 아이콘 */
+  border-color: transparent transparent transparent #fff;
+  margin-left: 4px;
+}
+.reel-btn:hover { transform:translate(-50%,-50%) scale(1.04); }
+.reel-btn.hide { opacity:0; pointer-events:none; }
